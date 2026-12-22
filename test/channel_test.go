@@ -2,6 +2,7 @@ package test
 
 import (
 	"fmt"
+	"strconv"
 	"testing"
 	"time"
 )
@@ -100,11 +101,21 @@ func TestBufferedChannel(t *testing.T){
 	channel := make(chan string, 3) // isi 3 slot di dalam channel
 	defer close(channel)
 
-	channel <- "Rio"
-	channel <- "Tio"
-	channel <- "Aio"
-	// channel <- "Bio" // deadlock karna slot buffer nya cuma 3 dan 3 data nya belum di ambil
+	go func() {
+		channel <- "Rio"
+		channel <- "Tio"
+		channel <- "Aio"
+		// channel <- "Bio" // deadlock karna slot buffer nya cuma 3 dan 3 data nya belum di ambil
+	} ()
 
+	go func() {
+		fmt.Println(<- channel)
+		fmt.Println(<- channel)
+		fmt.Println(<- channel)
+		// fmt.Println(<- channel) // deadlock kalau data di buffer tidak ada
+	}()
+
+	time.Sleep(2 * time.Second)
 	fmt.Println(cap(channel)) // jumlah slot buffer di channel
 	fmt.Println(len(channel)) // jumlah data yang ada di dalam channel
 }
@@ -112,8 +123,51 @@ func TestBufferedChannel(t *testing.T){
 // Running tool: C:\Program Files\Go\bin\go.exe test -test.fullpath=true -timeout 30s -run ^TestBufferedChannel$ pzn-belajar-golang-goroutines/test
 
 // === RUN   TestBufferedChannel
+// Rio
+// Tio
+// Aio
 // 3
-// 3
-// --- PASS: TestBufferedChannel (0.00s)
+// 0 {data nya udah di ambil}
+// --- PASS: TestBufferedChannel (2.00s)
 // PASS
-// ok      pzn-belajar-golang-goroutines/test      0.927s
+// ok      pzn-belajar-golang-goroutines/test      2.894s
+
+
+func TestRangeChannel(t *testing.T) {
+	channel := make(chan string) // buat unbuffered channel
+
+	go func(){ // masukin 1 data ke channel
+		for i := 0; i < 10; i++ { // sampai 10x
+			channel <- "Data Ke " + strconv.Itoa(i) // masukin "Data Ke " + integer yang sudah di jadiin string ke channel
+		}
+		close(channel) // tutup channel nya untuk informasi ke penerima sudah tidak ada data baru lagi
+	}()
+
+	// dari kedua itu ulangi terus sampai 10x
+
+	for data := range channel { // ambil 1 data dari channel dan masukin ke variabel sampai channel di tutup
+		fmt.Println(data); // tampilin data nya
+	}
+
+	fmt.Println("SELESAI");
+
+	
+}
+
+// Running tool: C:\Program Files\Go\bin\go.exe test -test.fullpath=true -timeout 30s -run ^TestRangeChannel$ pzn-belajar-golang-goroutines/test
+
+// === RUN   TestRangeChannel
+// Data Ke 0
+// Data Ke 1
+// Data Ke 2
+// Data Ke 3
+// Data Ke 4
+// Data Ke 5
+// Data Ke 6
+// Data Ke 7
+// Data Ke 8
+// Data Ke 9
+// SELESAI
+// --- PASS: TestRangeChannel (0.00s)
+// PASS
+// ok      pzn-belajar-golang-goroutines/test      0.840s
