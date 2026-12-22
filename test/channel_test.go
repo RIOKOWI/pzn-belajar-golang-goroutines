@@ -171,3 +171,39 @@ func TestRangeChannel(t *testing.T) {
 // --- PASS: TestRangeChannel (0.00s)
 // PASS
 // ok      pzn-belajar-golang-goroutines/test      0.840s
+
+
+
+func TestSelectChannel(t *testing.T){
+	channel1 := make(chan string)
+	channel2 := make(chan string)
+	defer close(channel1)
+	defer close(channel2)
+
+	go GiveResp(channel1)
+	go GiveResp(channel2)
+
+	counter := 0
+	for {
+		select {
+		case data := <- channel1:
+			fmt.Println("Data dari Channel 1 ", data) // tampilin data yang sudah di ambil
+			counter++ // naikin value counter
+		case data := <- channel2:
+			fmt.Println("Data dari Channel 2 ", data) // tampilin data yang sudah di ambil
+			counter++ // naikin value counter
+		}
+		if counter == 2 { // kalo value counter nya 2
+			break // berhentiin perulangan
+		}
+	}
+}
+
+// Running tool: C:\Program Files\Go\bin\go.exe test -test.fullpath=true -timeout 30s -run ^TestSelectChannel$ pzn-belajar-golang-goroutines/test
+
+// === RUN   TestSelectChannel
+// Data dari Channel 1
+// Data dari Channel 2
+// --- PASS: TestSelectChannel (0.00s)
+// PASS
+// ok      pzn-belajar-golang-goroutines/test      0.975s
