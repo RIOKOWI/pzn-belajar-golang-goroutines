@@ -63,3 +63,33 @@ func TestChannelParam(t *testing.T){
 // --- PASS: TestChannelParam (2.00s)
 // PASS
 // ok      pzn-belajar-golang-goroutines/test      2.807s
+
+
+
+func ChanIn(channel chan<- string){ // chan<- = func parameter untuk memasukkan data ke channel
+	time.Sleep(2 * time.Second)
+	channel <- "Rio Achyar"
+}
+
+func ChanOut(channel <-chan string){ // <-chan = func parameter untuk ambil/nerima data dari channel
+	data := <- channel
+	fmt.Println(data)
+}
+
+func TestInOut(t *testing.T) {
+	channel := make(chan string)
+
+	go ChanIn(channel) // jalankan as a goroutines
+	go ChanOut(channel) // jalankan as a goroutines
+
+	time.Sleep(5 * time.Second)
+	close(channel) // tutup agar tidak memory leak
+}
+
+// Running tool: C:\Program Files\Go\bin\go.exe test -test.fullpath=true -timeout 30s -run ^TestInOut$ pzn-belajar-golang-goroutines/test
+
+// === RUN   TestInOut
+// Rio Achyar
+// --- PASS: TestInOut (5.00s)
+// PASS
+// ok      pzn-belajar-golang-goroutines/test      5.958s
