@@ -93,3 +93,27 @@ func TestInOut(t *testing.T) {
 // --- PASS: TestInOut (5.00s)
 // PASS
 // ok      pzn-belajar-golang-goroutines/test      5.958s
+
+
+
+func TestBufferedChannel(t *testing.T){
+	channel := make(chan string, 3) // isi 3 slot di dalam channel
+	defer close(channel)
+
+	channel <- "Rio"
+	channel <- "Tio"
+	channel <- "Aio"
+	// channel <- "Bio" // deadlock karna slot buffer nya cuma 3 dan 3 data nya belum di ambil
+
+	fmt.Println(cap(channel)) // jumlah slot buffer di channel
+	fmt.Println(len(channel)) // jumlah data yang ada di dalam channel
+}
+
+// Running tool: C:\Program Files\Go\bin\go.exe test -test.fullpath=true -timeout 30s -run ^TestBufferedChannel$ pzn-belajar-golang-goroutines/test
+
+// === RUN   TestBufferedChannel
+// 3
+// 3
+// --- PASS: TestBufferedChannel (0.00s)
+// PASS
+// ok      pzn-belajar-golang-goroutines/test      0.927s
