@@ -37,3 +37,29 @@ func TestCreateChannel(t *testing.T) {
 // --- PASS: TestCreateChannel (7.00s)
 // PASS
 // ok      pzn-belajar-golang-goroutines/test      7.903s
+
+
+func GiveResp(channel chan string) { // membuat func channel as a parameter, menerima data channel string
+	time.Sleep(2 * time.Second) // tunggu beberapa detik sampai data terkirim ke channel
+	channel <- "Rio Achyar" // kirim data ke channel
+}
+
+func TestChannelParam(t *testing.T){
+	channel := make(chan string) // membuat channel
+
+	go GiveResp(channel) // jalankan goroutine
+
+	// nunggu data dikirim dari func GiverResp()
+
+	data := <- channel // ambil data dari channel dan masukan ke variabel
+	fmt.Println(data) // tampilkan data yang sudah di ambil oleh variabel
+	close(channel) // tutup channel agar tidak memory leak
+}
+
+// Running tool: C:\Program Files\Go\bin\go.exe test -test.fullpath=true -timeout 30s -run ^TestChannelParam$ pzn-belajar-golang-goroutines/test
+
+// === RUN   TestChannelParam
+// Rio Achyar
+// --- PASS: TestChannelParam (2.00s)
+// PASS
+// ok      pzn-belajar-golang-goroutines/test      2.807s
