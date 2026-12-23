@@ -180,16 +180,16 @@ func TestSelectChannel(t *testing.T){
 	defer close(channel1)
 	defer close(channel2)
 
-	go GiveResp(channel1)
-	go GiveResp(channel2)
+	go GiveResp(channel1)// jalankan goroutines as param untuk masukin data ke channel
+	go GiveResp(channel2)// jalankan goroutines as param untuk masukin data ke channel
 
 	counter := 0
 	for {
 		select {
-		case data := <- channel1:
+		case data := <- channel1: // ambil dan masukin data ke variabel
 			fmt.Println("Data dari Channel 1 ", data) // tampilin data yang sudah di ambil
 			counter++ // naikin value counter
-		case data := <- channel2:
+		case data := <- channel2: // ambil dan masukin data ke variabel
 			fmt.Println("Data dari Channel 2 ", data) // tampilin data yang sudah di ambil
 			counter++ // naikin value counter
 		}
@@ -207,3 +207,44 @@ func TestSelectChannel(t *testing.T){
 // --- PASS: TestSelectChannel (0.00s)
 // PASS
 // ok      pzn-belajar-golang-goroutines/test      0.975s
+
+
+func TestDefaultSelect(t *testing.T){
+	channel1 := make(chan string)
+	channel2 := make(chan string)
+	defer close(channel1)
+	defer close(channel2)
+
+	go GiveResp(channel1)// jalankan goroutines as param untuk masukin data ke channel
+	go GiveResp(channel2)// jalankan goroutines as param untuk masukin data ke channel
+
+	counter := 0
+	for {
+		select {
+		case data := <- channel1: // ambil dan masukin data ke variabel
+			fmt.Println("Data dari Channel 1 ", data) // tampilin data yang sudah di ambil
+			counter++ // naikin value counter
+		case data := <- channel2: // ambil dan masukin data ke variabel
+			fmt.Println("Data dari Channel 2 ", data) // tampilin data yang sudah di ambil
+			counter++ // naikin value counter
+		default:
+			fmt.Println("Lagi nungguin data nih")
+		}
+		if counter == 2 { // kalo value counter nya 2
+			break // berhentiin perulangan
+		}
+	}
+}
+
+// Running tool: C:\Program Files\Go\bin\go.exe test -test.fullpath=true -timeout 30s -run ^TestDefaultSelect$ pzn-belajar-golang-goroutines/test
+
+// === RUN   TestDefaultSelect
+// Lagi nungguin data nih
+// Lagi nungguin data nih
+// Lagi nungguin data nih
+// Lagi nungguin data nih
+// Data dari Channel 1  Rio Achyar
+// Data dari Channel 2  Rio Achyar
+// --- PASS: TestDefaultSelect (2.00s)
+// PASS
+// ok      pzn-belajar-golang-goroutines/test      2.991s
