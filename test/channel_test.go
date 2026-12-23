@@ -253,9 +253,9 @@ func TestDefaultSelect(t *testing.T){
 func TestRaceCondition(t *testing.T) {
 	x := 0
 
-	for i := 0; i <= 1000; i++ { // membuat 1000
+	for i := 1; i <= 1000; i++ { // membuat 1000
 		go func(){ // go routine
-			for j := 0; j <= 100; j++ { // yang menambahkan value x 100
+			for j := 1; j <= 100; j++ { // yang menambahkan value x 100
 				x = x + 1
 			}
 		}()
