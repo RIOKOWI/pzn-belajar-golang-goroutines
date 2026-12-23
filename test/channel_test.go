@@ -228,7 +228,7 @@ func TestDefaultSelect(t *testing.T){
 			fmt.Println("Data dari Channel 2 ", data) // tampilin data yang sudah di ambil
 			counter++ // naikin value counter
 		default:
-			fmt.Println("Lagi nungguin data nih")
+			fmt.Println("Lagi nungguin data nih") // eksekusi ini kalo belum ada data yang masuk
 		}
 		if counter == 2 { // kalo value counter nya 2
 			break // berhentiin perulangan
@@ -248,3 +248,38 @@ func TestDefaultSelect(t *testing.T){
 // --- PASS: TestDefaultSelect (2.00s)
 // PASS
 // ok      pzn-belajar-golang-goroutines/test      2.991s
+
+
+func TestRaceCondition(t *testing.T) {
+	x := 0
+
+	for i := 0; i <= 1000; i++ { // membuat 1000
+		go func(){ // go routine
+			for j := 0; j <= 100; j++ { // yang menambahkan value x 100
+				x = x + 1
+			}
+		}()
+	}
+
+	time.Sleep(5 * time.Second)
+	fmt.Println("counter : ", x)
+	
+}
+
+// Running tool: C:\Program Files\Go\bin\go.exe test -test.fullpath=true -timeout 30s -run ^TestRaceCondition$ pzn-belajar-golang-goroutines/test
+
+// === RUN   TestRaceCondition
+// x :  91928
+// --- PASS: TestRaceCondition (10.00s)
+// PASS
+// ok      pzn-belajar-golang-goroutines/test      10.994s
+
+// selalu berubah ubah value nya/race condition
+
+// Running tool: C:\Program Files\Go\bin\go.exe test -test.fullpath=true -timeout 30s -run ^TestRaceCondition$ pzn-belajar-golang-goroutines/test
+
+// === RUN   TestRaceCondition
+// x :  93962
+// --- PASS: TestRaceCondition (5.00s)
+// PASS
+// ok      pzn-belajar-golang-goroutines/test      5.829s
