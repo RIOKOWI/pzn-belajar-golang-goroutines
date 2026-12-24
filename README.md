@@ -355,3 +355,16 @@ contoh di file :
 - [test\once_test.go](test\once_test.go)
 
 ---
+
+# sync.Pool
+## Pool
+
+- Pool adalah implementasi design pattern bernama object pool pattern. 
+- Sederhananya, design pattern Pool ini digunakan untuk menyimpan data, selanjutnya untuk menggunakan datanya, kita bisa mengambil dari Pool, dan setelah selesai menggunakan datanya, kita bisa menyimpan kembali ke Pool nya
+- Implementasi Pool di Go-Lang ini sudah aman dari problem race condition
+
+
+contoh di file :
+- [test\pool_test.go](test\pool_test.go)
+
+---
