@@ -6,6 +6,8 @@ import (
 	"testing"
 )
 
+
+// MEMBUAT GO ROUTINE
 func HelloWorld() {
 	fmt.Println("Hello Bob")
 }
@@ -28,7 +30,7 @@ func TestGoRoutine(t *testing.T) {
 
 
 
-
+// TEST GOROTINE SANGAT RINGAN
 func DisplayNumber(numb int) {
 	fmt.Println("Display ", numb)
 }

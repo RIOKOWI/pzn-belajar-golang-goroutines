@@ -7,6 +7,8 @@ import (
 	"time"
 )
 
+
+// MEMBUAT CHANNEL
 func TestCreateChannel(t *testing.T) {
 	channel := make(chan string) // membuat channel dengan tipe data string
 	defer close(channel) // setiap setelah buat channel lebih baik di close dulu agar tidak memory leak
@@ -40,6 +42,8 @@ func TestCreateChannel(t *testing.T) {
 // ok      pzn-belajar-golang-goroutines/test      7.903s
 
 
+
+// CHANNEL AS A PARAMETER
 func GiveResp(channel chan string) { // membuat func channel as a parameter, menerima data channel string
 	time.Sleep(2 * time.Second) // tunggu beberapa detik sampai data terkirim ke channel
 	channel <- "Rio Achyar" // kirim data ke channel
@@ -67,6 +71,7 @@ func TestChannelParam(t *testing.T){
 
 
 
+// IN & OUT CHANNEL
 func ChanIn(channel chan<- string){ // chan<- = func parameter untuk memasukkan data ke channel
 	time.Sleep(2 * time.Second)
 	channel <- "Rio Achyar"
@@ -96,7 +101,7 @@ func TestInOut(t *testing.T) {
 // ok      pzn-belajar-golang-goroutines/test      5.958s
 
 
-
+// BUFFERED CHANNEL
 func TestBufferedChannel(t *testing.T){
 	channel := make(chan string, 3) // isi 3 slot di dalam channel
 	defer close(channel)
@@ -133,6 +138,8 @@ func TestBufferedChannel(t *testing.T){
 // ok      pzn-belajar-golang-goroutines/test      2.894s
 
 
+
+// RANGE CHANNEL
 func TestRangeChannel(t *testing.T) {
 	channel := make(chan string) // buat unbuffered channel
 
@@ -173,7 +180,7 @@ func TestRangeChannel(t *testing.T) {
 // ok      pzn-belajar-golang-goroutines/test      0.840s
 
 
-
+// SELECT CHANNEL
 func TestSelectChannel(t *testing.T){
 	channel1 := make(chan string)
 	channel2 := make(chan string)
@@ -209,6 +216,7 @@ func TestSelectChannel(t *testing.T){
 // ok      pzn-belajar-golang-goroutines/test      0.975s
 
 
+// DEFAULT SELECT
 func TestDefaultSelect(t *testing.T){
 	channel1 := make(chan string)
 	channel2 := make(chan string)
@@ -250,6 +258,7 @@ func TestDefaultSelect(t *testing.T){
 // ok      pzn-belajar-golang-goroutines/test      2.991s
 
 
+// RACE CONDITION
 func TestRaceCondition(t *testing.T) {
 	x := 0
 

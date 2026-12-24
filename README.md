@@ -132,12 +132,12 @@ contoh di file :
 ---
 
 
-Goroutine Sangat Ringan
-Goroutine Sangat Ringan
+# Goroutine Sangat Ringan
+## Goroutine Sangat Ringan
 
-Seperti yang sebelumnya dijelaskan, bahwa goroutine itu sangat ringan
-Kita bisa membuat ribuan, bahkan sampai jutaan goroutine tanpa takut boros memory
-Tidak seperti thread yang ukurannya berat, goroutine sangatlah ringan
+- Seperti yang sebelumnya dijelaskan, bahwa goroutine itu sangat ringan
+- Kita bisa membuat ribuan, bahkan sampai jutaan goroutine tanpa takut boros memory
+- Tidak seperti thread yang ukurannya berat, goroutine sangatlah ringan
 
 
 contoh di file :
@@ -316,3 +316,16 @@ contoh di file :
 - [test\mutex_test.go](test\mutex_test.go)
 
 ---
+
+# Deadlock
+## Deadlock
+
+- Hati-hati saat membuat aplikasi yang parallel atau concurrent, masalah yang sering kita hadapi adalah Deadlock
+- Deadlock adalah keadaan dimana sebuah proses goroutine saling menunggu lock sehingga tidak ada satupun goroutine yang bisa jalan
+- Sekarang kita coba simulasikan proses deadlock
+
+contoh di file :
+- [test\mutex_test.go](test\mutex_test.go)
+
+---
+
