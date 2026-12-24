@@ -9,7 +9,11 @@ import (
 
 
 func TestPool(t *testing.T){
-	var pool sync.Pool
+	pool := sync.Pool{
+		New: func() interface {} {
+			return "Habis" // default value kalo data nya gak ada
+		},
+	}
 	
 	pool.Put("Rio") // masukin data ke pool
 	pool.Put("Achyar") // masukin data ke pool
@@ -19,6 +23,7 @@ func TestPool(t *testing.T){
 		go func() {
 			data := pool.Get() // ambil data dari pool dan data nya hilang dari pool
 			fmt.Println(data) // tampilin
+			time.Sleep(1 * time.Second)
 			pool.Put(data) // balikin data ke pool
 		} ()
 		
@@ -28,11 +33,19 @@ func TestPool(t *testing.T){
 
 }
 
+// Running tool: C:\Program Files\Go\bin\go.exe test -test.fullpath=true -timeout 30s -run ^TestPool$ pzn-belajar-golang-goroutines/test
+
+// === RUN   TestPool
+// Achyar
+// Resbob
+// Habis
+// Habis
 // Rio
-// Rio
-// Rio
-// Rio
-// Rio
+// Habis
+// Habis
+// Habis
+// Habis
+// Habis
 // --- PASS: TestPool (3.00s)
 // PASS
-// ok      pzn-belajar-golang-goroutines/test      4.101s
+// ok      pzn-belajar-golang-goroutines/test      3.873s
