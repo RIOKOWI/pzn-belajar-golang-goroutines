@@ -368,3 +368,20 @@ contoh di file :
 - [test\pool_test.go](test\pool_test.go)
 
 ---
+
+
+# sync.Map
+## Map
+
+- Go-Lang memiliki sebuah struct beranama sync.Map
+- Map ini mirip Go-Lang map, namun yang membedakan, Map ini aman untuk menggunaan concurrent menggunakan goroutine
+- Ada beberapa function yang bisa kita gunakan di Map :
+    - Store(key, value) untuk menyimpan data ke Map
+    - Load(key) untuk mengambil data dari Map menggunakan key
+    - Delete(key) untuk menghapus data di Map menggunakan key
+    - Range(function(key, value)) digunakan untuk melakukan iterasi seluruh data di Map
+
+contoh di file :
+- [map_test.go](map_test.go)
+
+---
