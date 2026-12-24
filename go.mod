@@ -1,0 +1,3 @@
+module pzn-belajar-golang-goroutines
+
+go 1.26.1
